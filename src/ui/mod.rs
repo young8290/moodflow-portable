@@ -1058,13 +1058,13 @@ fn build_tray(ui: &Ui) -> Tray {
                 }
             })
             .enabled(ui.en_stop),
-            TrayMenuItem::item("打开设置", move |ctx| {
+            TrayMenuItem::item("打开看板", move |ctx| {
                 if u_set.desired_enables().2 {
                     u_set.settings_clicked();
                 } else {
                     ctx.notify(
                         &u_set.title,
-                        &u_set.blocked_reason("请先启动服务再打开设置"),
+                        &u_set.blocked_reason("请先启动服务再打开看板"),
                     );
                 }
             })
@@ -1140,7 +1140,7 @@ fn build_content(ui: &Ui) -> Element {
         .child(
             row()
                 .child(action_button(
-                    "打开设置",
+                    "打开看板",
                     ui.en_settings,
                     Box::new(move |_ctx| u_set.settings_clicked()),
                 ))

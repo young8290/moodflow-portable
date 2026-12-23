@@ -173,8 +173,17 @@ impl ServiceManager {
             .filter(|s| !s.is_empty())
     }
 
-    /// 打开设置程序。
+    /// 打开情绪看板；旧版便携包没有 Hub 时，仍可打开独立设置程序。
     pub fn open_settings(&self) -> Result<()> {
+        let hub = self.cfg.root_dir.join("moodflow_hub.exe");
+        if hub.is_file() {
+            Command::new(hub)
+                .args(["--open", "dashboard"])
+                .current_dir(&self.cfg.root_dir)
+                .spawn()
+                .map_err(|e| anyhow!("打开情绪看板失败: {e}"))?;
+            return Ok(());
+        }
         if !self.cfg.setting_exe.is_file() {
             bail!("未找到设置程序: {}", self.cfg.setting_exe.display());
         }
